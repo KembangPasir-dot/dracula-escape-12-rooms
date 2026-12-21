@@ -245,7 +245,7 @@ function applyShotPreset(n) {
   render();
   if (n === 2) openPuzzle(3);
   if (n === 3) openPuzzle(3);
-  if (n === 4) showMap();
+  // shot 4: throne room in full frame, mirror raised, illusion lock revealed
 }
 function init() {
   load(); render();
