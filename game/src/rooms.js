@@ -1,0 +1,118 @@
+// Data-driven campaign: 12 rooms x (4 locks + 2 hidden clues + 1 keypad/dial).
+// Puzzle types: find | use | code | dial | sequence | choice | mirror
+// Every code is deducible from that room's two hidden clues (one mirror-only).
+const R = (name, img, story, clues, puzzles) => ({ name, img, story, clues, puzzles });
+const C = (x, y, label, text, mirror = false) => ({ x, y, label, text, mirror });
+const P = (kind, x, y, icon, title, text, extra = {}) => ({ kind, x, y, icon, title, text, ...extra });
+
+export const ROOMS = [
+R("1 · The Gate of Bats", "assets/room01-gate.webp",
+  "Dawn is coming and the castle gate is chained. The Count left no reflection in the silver mirror — but his locks left clues everywhere.",
+  [C(16, 30, "Banner crest", "The crimson banner shows THREE gold lilies above a bat. Beneath: 'First the lilies, then the gate.'"),
+   C(84, 24, "Mirror writing", "In the mirror, the door carving reads backwards no more: 'The gate remembers 7 — the hour the bats return.'", true)],
+  [P("find", 14, 82, "🗝️", "Lock 1 · Desk of keys", "A guard's desk, scrolls, and one brass key that does not match any drawer.", { item: "🗝️ Brass key", reward: "You take the brass key." }),
+   P("use", 88, 84, "🧰", "Lock 2 · Treasure chest", "A chained chest with a small brass keyhole.", { need: "🗝️ Brass key", item: "🪞 Silver mirror", reward: "Inside lies a silver hand mirror. Vampires cast no reflection — illusions cannot hide from it. Press M!" }),
+   P("mirror", 50, 38, "🦇", "Lock 3 · The illusion gate", "The gate looks solid… but something about its shadow is wrong.", { item: "🔢 Gate number", reward: "In the mirror the centre padlocks are an illusion! Behind them, carved deep: the number 7 beside three lilies." }),
+   P("code", 50, 62, "⌨️", "Lock 4 · Gate keypad", "A brass keypad guards the gate. Lilies first, then the hour the bats return.", { code: "37", item: "🚪 Gate open", reward: "37 — lilies, then bats. The great gate swings open!" })]),
+
+R("2 · Hall of a Thousand Candles", "assets/room02-hall.webp",
+  "A banquet for guests who never eat. Every candle is lit, every goblet full, and the piano plays one note by itself…",
+  [C(78, 26, "Portrait eyes", "The portrait's eyes follow you. Its plaque: 'She danced FIVE waltzes, then rested.'"),
+   C(24, 34, "Mirror table", "In the mirror the banquet table is bare — except NINE candles that burn blue.", true)],
+  [P("sequence", 62, 44, "🎹", "Lock 1 · The haunted piano", "Five ivory keys glow faintly. A waltz is three beats: low, high, middle — twice.", { seq: ["🎵", "🎶", "🎼", "🎵", "🎶", "🎼"], choices: ["🎵", "🎶", "🎼", "🔔"], item: "🎼 Waltz sheet", reward: "The piano sighs and a drawer opens: a waltz sheet marked 5." }),
+   P("find", 30, 68, "🍷", "Lock 2 · Banquet goblet", "One goblet is warm. Beneath it, something glints.", { item: "🕯️ Blue candle", reward: "A blue candle, still burning with a cold flame." }),
+   P("use", 86, 58, "🕰️", "Lock 3 · Grandfather clock", "The clock has no hands, but a candle-shaped hollow in its face.", { need: "🕯️ Blue candle", item: "🔔 Silver bell", reward: "Blue light fills the clock. It chimes nine times and drops a silver bell." }),
+   P("code", 50, 30, "⌨️", "Lock 4 · Cabinet keypad", "Waltzes first, then blue candles.", { code: "59", item: "🚪 Hall open", reward: "59 — the glass cabinet opens onto the library stairs." })]),
+
+R("3 · The Emerald Library", "assets/room03-library.webp",
+  "Ten thousand books, and every spine is a door. Somewhere here the Count hid the way down — and a book that reads you back.",
+  [C(20, 28, "Book spines", "Four book spines glow: their gilt bands number 1, 8, 4, 2 — but only two are warm to the touch: 8 and 4."),
+   C(66, 22, "Mirror shelf", "In the mirror, one shelf is empty except for a book titled 'The SIXTH Hour'.", true)],
+  [P("find", 44, 66, "📚", "Lock 1 · Rolling ladder", "High on the ladder, a book sticks out farther than the rest.", { item: "🔖 Gilt bookmark", reward: "A gilt bookmark shaped like a bat." }),
+   P("use", 58, 74, "🗄️", "Lock 2 · Locked desk", "The desk lock is a thin slot, bookmark-shaped.", { need: "🔖 Gilt bookmark", item: "🧭 Brass compass", reward: "The desk opens: a brass compass whose needle points at books, not north." }),
+   P("choice", 26, 52, "📖", "Lock 3 · The book that reads you", "The book opens itself: 'I have cities but no houses, forests but no trees, rivers without water. What am I?'", { options: ["A map", "A dream", "A mirror"], answer: 0, item: "🗺️ Castle map", reward: "'A map,' you say. The pages fold into a castle map." }),
+   P("code", 82, 70, "⌨️", "Lock 4 · Shelf keypad", "Warm spines first, then the sixth hour.", { code: "846", item: "🚪 Library open", reward: "846 — a whole bookcase rotates into the alchemy lab." })]),
+
+R("4 · Alchemy Laboratory", "assets/room04-alchemy.webp",
+  "Potions bubble in teal and ruby. One of them dissolves iron. One of them dissolves the drinker. Choose like an alchemist.",
+  [C(30, 30, "Bottle labels", "Labels in a careful hand: 'Ruby wakes. Teal sleeps. Gold remembers FOUR drops.'"),
+   C(72, 28, "Mirror flask", "In the mirror, a flask that isn't there holds a label: 'Iron fears the SECOND colour of dawn.' Dawn breaks teal, then gold, then ruby.", true)],
+  [P("find", 18, 66, "🌿", "Lock 1 · Herb bundle", "Dried herbs hang above the bench, tied with red string.", { item: "🌿 Wolfsbane", reward: "Wolfsbane — handle with respect." }),
+   P("sequence", 50, 58, "⚗️", "Lock 2 · Mix the solvent", "Add colours in the order dawn breaks, then the herb.", { seq: ["🟢", "🟡", "🔴", "🌿"], choices: ["🔴", "🟢", "🟡", "🌿"], item: "🧪 Iron solvent", reward: "The mixture turns clear and hungry: iron solvent." }),
+   P("use", 84, 62, "🔒", "Lock 3 · Iron cabinet", "An iron cabinet, padlocked, humming faintly.", { need: "🧪 Iron solvent", item: "💎 Ruby gem", reward: "The padlock melts like wax. Inside: a ruby the size of a plum." }),
+   P("dial", 66, 40, "🎛️", "Lock 4 · Alembic dial", "Set the alembic dial: gold remembers how many drops?", { code: "4", item: "🚪 Lab open", reward: "Four drops. Steam sighs, and a panel slides open to the crypt." })]),
+
+R("5 · The Coffin Chamber", "assets/room05-coffin.webp",
+  "Six coffins, one warm. The Count is out hunting, but his housekeeper left the crypt locked — and the roses are listening.",
+  [C(22, 36, "Rose count", "A vase holds roses: count the red ones — SEVEN. The white ones are for funerals."),
+   C(80, 30, "Mirror coffin", "In the mirror, the open coffin is occupied by a shadow that points at the SECOND sarcophagus.", true)],
+  [P("find", 36, 70, "🌹", "Lock 1 · Rose vase", "Among the roses, something sharp and silver.", { item: "✂️ Silver shears", reward: "Silver shears, cold as moonlight." }),
+   P("use", 60, 56, "⚰️", "Lock 2 · The warm coffin", "Velvet cords bind the coffin lid, tied in a sailor's knot.", { need: "✂️ Silver shears", item: "🧄 Garlic braid", reward: "Snip. Inside the empty coffin: a garlic braid and a note — 'For the door, darling. — H.' " }),
+   P("mirror", 76, 66, "👤", "Lock 3 · The shadow's secret", "Something in this room is only pretending to be stone.", { item: "🗝️ Crypt key", reward: "The mirror shows the second sarcophagus is an illusion — behind it hangs the crypt key!" }),
+   P("code", 50, 34, "⌨️", "Lock 4 · Crypt keypad", "Red roses, then the sarcophagus the shadow chose.", { code: "72", item: "🚪 Crypt open", reward: "72 — the crypt door groans open toward the vault." })]),
+
+R("6 · The Gold Vault", "assets/room06-vault.webp",
+  "Gold enough to buy a kingdom, and not one coin you may take. The vault dial remembers every hand that ever turned it.",
+  [C(26, 30, "Coin stacks", "Three stacks of coins: 3 high, 1 high, 4 high. A card reads 'Pi, but make it money.'"),
+   C(74, 24, "Mirror crown", "In the mirror, the crown on the cushion has EIGHT points. In the room, it has none — it's an illusion.", true)],
+  [P("find", 16, 74, "👑", "Lock 1 · Crown cushion", "A velvet cushion, dented as if by something heavy and invisible.", { item: "🧤 Velvet glove", reward: "A velvet glove, for handling cursed treasure." }),
+   P("use", 88, 72, "💰", "Lock 2 · Cursed chest", "The chest lid warns: 'Bare hands keep what they touch. Forever.'", { need: "🧤 Velvet glove", item: "🔑 Vault crank", reward: "Gloved, you lift out a heavy vault crank." }),
+   P("mirror", 58, 40, "👑", "Lock 3 · The phantom crown", "Something royal is hiding in plain sight.", { item: "💎 Crown jewel", reward: "The mirror reveals the true crown — eight points — and its loose jewel falls into your hand." }),
+   P("dial", 42, 52, "🎛️", "Lock 4 · Vault dial", "Turn the great dial: coin stacks, then crown points.", { code: "3148", item: "🚪 Vault open", reward: "3-1-4-8. The vault door swings wide toward the clock tower." })]),
+
+R("7 · The Clock Tower", "assets/room07-clock.webp",
+  "The tower clock strikes thirteen at midnight, and the gears below keep a second, secret time. Set them right, or stay forever.",
+  [C(24, 26, "Gear teeth", "A brass plaque: 'The small gear has SIX teeth. The great bell tolls at TWELVE.'"),
+   C(78, 30, "Mirror clock", "In the mirror the clock hands point to 11:55 — five minutes to the thirteenth strike.", true)],
+  [P("find", 18, 70, "🔧", "Lock 1 · Tool bench", "Wrenches, oil cans, and one gear wrapped in cloth.", { item: "⚙️ Brass gear", reward: "A brass gear with six teeth." }),
+   P("use", 52, 66, "⚙️", "Lock 2 · The silent gears", "A gear is missing from the train; the whole tower holds its breath.", { need: "⚙️ Brass gear", item: "🕐 Clock hand", reward: "The gears turn! A spare clock hand drops from the mechanism." }),
+   P("sequence", 70, 52, "🔔", "Lock 3 · Bell ropes", "Three ropes: bell, chime, toll. The tower song is toll, bell, chime, bell.", { seq: ["🔕", "🔔", "🎐", "🔔"], choices: ["🔔", "🎐", "🔕"], item: "🎐 Wind chime", reward: "The tower sings. A hatch opens above the chapel stairs." }),
+   P("code", 46, 30, "⌨️", "Lock 4 · Tower keypad", "Teeth of the small gear, then the tolling hour.", { code: "612", item: "🚪 Tower open", reward: "612 — the hatch unlocks. Down to the chapel." })]),
+
+R("8 · The Candle Chapel", "assets/room08-chapel.webp",
+  "Even vampires keep a chapel — for the guests, the Count says. The rose window pours ruby and teal light over the altar.",
+  [C(30, 24, "Rose window", "The rose window: count the ruby petals — FIVE around a golden heart."),
+   C(70, 26, "Mirror altar", "In the mirror, the altar candles spell a shape: a NINE-pointed star of flame.", true)],
+  [P("find", 20, 72, "🕯️", "Lock 1 · Candle stand", "One candle is unlit and carved with a tiny door.", { item: "🕯️ Carved candle", reward: "A carved candle, smelling of honey." }),
+   P("use", 50, 58, "🔥", "Lock 2 · Altar flame", "The altar flame burns blue and perfectly still.", { need: "🕯️ Carved candle", item: "✝️ Silver cross", reward: "The carved door in the wax opens: a silver cross inside." }),
+   P("choice", 82, 60, "🎹", "Lock 3 · The organ's question", "The organ wheezes a riddle in chords: 'What has keys but opens no door?'", { options: ["A piano", "A jailer", "A map"], answer: 0, item: "🎵 Organ stop", reward: "The organ plays a grateful chord and ejects a golden organ stop." }),
+   P("code", 58, 36, "⌨️", "Lock 4 · Reliquary keypad", "Ruby petals, then points of the star.", { code: "59", item: "🚪 Chapel open", reward: "59 — the reliquary opens onto the kitchen passage." })]),
+
+R("9 · The Midnight Kitchen", "assets/room09-kitchen.webp",
+  "Soup for one, roasted garlic for the staff, and a pantry locked against midnight snackers with fangs.",
+  [C(26, 30, "Recipe card", "A recipe card: 'Stew for the Count: TWO carrots, NO garlic, SIX hours. Serves none.'"),
+   C(76, 28, "Mirror pantry", "In the mirror, the pantry door has a second handle — and a carved number: 3.", true)],
+  [P("find", 16, 68, "🥕", "Lock 1 · Vegetable basket", "Carrots, onions, and something metallic at the bottom.", { item: "🥄 Silver spoon", reward: "A silver spoon, heavy as a key." }),
+   P("use", 44, 62, "🍲", "Lock 2 · The cauldron", "The stew bubbles. Something at the bottom clinks against the ladle.", { need: "🥄 Silver spoon", item: "🗝️ Pantry key", reward: "You fish out the pantry key, stew-scented but sound." }),
+   P("mirror", 84, 58, "🚪", "Lock 3 · The second handle", "The pantry door seems to have only one handle. Seems.", { item: "🧀 Moon cheese", reward: "The mirror shows the hidden handle! Behind the false panel: moon cheese, for the dungeon mice." }),
+   P("code", 62, 38, "⌨️", "Lock 4 · Pantry keypad", "Carrots, then hours, then the carved number.", { code: "263", item: "🚪 Kitchen open", reward: "263 — the pantry passage drops toward the dungeon." })]),
+
+R("10 · The Dungeon", "assets/room10-dungeon.webp",
+  "Cells for guests who complained about the soup. The mice here run a postal service, if you pay in cheese.",
+  [C(24, 28, "Scratch marks", "Scratches on the wall: four groups — 2, 5, 1, 3. Someone counted days, or combinations."),
+   C(78, 26, "Mirror cell", "In the mirror, the empty cell holds a prisoner made of shadow, holding up FOUR fingers.", true)],
+  [P("find", 14, 74, "🧀", "Lock 1 · Mouse hole", "Whiskers twitch in the dark. A tiny toll is expected.", { item: "🐭 Mouse friend", reward: "You share the moon cheese. A mouse now owes you a favour." }),
+   P("use", 38, 60, "🕳️", "Lock 2 · The drain grate", "Beyond the grate glints a key, just out of finger-reach.", { need: "🐭 Mouse friend", item: "🗝️ Cell key", reward: "The mouse squeezes through and drags back the cell key. Postal service indeed." }),
+   P("mirror", 66, 52, "👤", "Lock 3 · The shadow prisoner", "One cell is empty. The mirror disagrees.", { item: "📜 Prisoner note", reward: "The shadow prisoner mouths 'four' and fades, leaving a note: 'The scratches lie. Trust the fingers first.'" }),
+   P("code", 52, 34, "⌨️", "Lock 4 · Cell keypad", "Fingers first, then the scratch groups.", { code: "42513", item: "🚪 Dungeon open", reward: "4-2-5-1-3. Every cell door sighs open. Up, to the stars." })]),
+
+R("11 · The Observatory", "assets/room11-observatory.webp",
+  "The Count charts the moon that rules him. Tonight it is nearly full — and the telescope is aimed at something else.",
+  [C(28, 26, "Star chart", "A chart circles a constellation of SEVEN stars: 'The Bat, ascending.'"),
+   C(74, 24, "Mirror telescope", "In the mirror, the telescope points at a window that doesn't exist — through it, a moon with FIVE craters.", true)],
+  [P("find", 18, 70, "🔭", "Lock 1 · Telescope case", "Lenses in velvet, each engraved with a phase of the moon.", { item: "🌙 Moon lens", reward: "The full-moon lens." }),
+   P("use", 56, 48, "🔭", "Lock 2 · The great telescope", "The telescope lacks a lens and aims at a blank wall.", { need: "🌙 Moon lens", item: "⭐ Star key", reward: "Through the lens, the wall is a window: the Bat constellation, and a star-shaped key on the sill." }),
+   P("sequence", 84, 64, "🌌", "Lock 3 · Orrery planets", "Set the orrery: moon chases sun, star watches, moon again.", { seq: ["🌙", "☀️", "⭐", "🌙"], choices: ["☀️", "🌙", "⭐", "🪐"], item: "🪐 Planet gear", reward: "The orrery turns and the dome iris opens a crack." }),
+   P("dial", 40, 34, "🎛️", "Lock 4 · Dome dial", "Stars of the Bat, then craters of the mirror moon.", { code: "75", item: "🚪 Observatory open", reward: "75 — the dome rotates, revealing the throne-room stair." })]),
+
+R("12 · The Throne Room", "assets/room12-throne.webp",
+  "The throne, the great mirror, and the door to dawn. The Count will return with the light — be gone before he arrives.",
+  [C(24, 28, "Throne carving", "Carved in the throne: 'Twelve rooms tried you. The last lock asks what you carried: mirror, map, and ONE brave heart.'"),
+   C(78, 26, "The great mirror", "In the great mirror you see yourself — and behind you, nobody. The room is truly empty. The final code is the rooms themselves: 12, then 1 heart.", true)],
+  [P("find", 16, 76, "🏆", "Lock 1 · Trophy chest", "Trophies of guests who almost escaped. One is a golden heart.", { item: "💛 Golden heart", reward: "A golden heart, warm as if recently brave." }),
+   P("use", 50, 56, "👑", "Lock 2 · The throne", "A heart-shaped hollow waits in the throne's back.", { need: "💛 Golden heart", item: "🗝️ Dawn key", reward: "The throne sighs and yields the Dawn Key." }),
+   P("mirror", 68, 42, "🪞", "Lock 3 · The last illusion", "The exit door looks chained with a hundred locks. Looks.", { item: "🌅 Dawn light", reward: "In the mirror: one lock, already open. The hundred were an illusion — fear, mostly." }),
+   P("code", 86, 66, "⌨️", "Lock 4 · Door of Dawn keypad", "The rooms themselves, then one brave heart.", { code: "121", item: "🌅 ESCAPED", reward: "121. The Door of Dawn opens. You step into sunrise — free!" })]),
+];
+
+export const TOTALS = { rooms: 12, locks: 48, clues: 24, keypads: 12 };

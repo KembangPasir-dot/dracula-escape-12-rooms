@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>12 Rooms of Dracula's Castle — Escape Room Campaign</title>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud">
+    <div id="brand">🦇 12 ROOMS OF DRACULA'S CASTLE</div>
+    <div id="roomTitle">The Gate of Bats</div>
+    <div id="stats">
+      <span id="lockStat" title="Locks opened">🔒 0/48</span>
+      <span id="clueStat" title="Hidden clues found">✦ 0/24</span>
+      <span id="scoreStat" title="Score">★ 0</span>
+      <span id="timerStat" title="Time">⏱ 00:00</span>
+    </div>
+    <nav id="tools">
+      <button id="mirrorBtn" title="Raise the silver hand mirror (M)">🪞 Mirror</button>
+      <button id="hintBtn" title="Hint (H)">💡 Hint</button>
+      <button id="mapBtn" title="Castle map">🗺 Map</button>
+      <button id="soundBtn" title="Sound on/off">🔊</button>
+      <button id="resetBtn" title="Restart campaign">↺</button>
+    </nav>
+  </header>
+
+  <main id="stage">
+    <div id="roomFrame">
+      <img id="roomImg" alt="Castle room">
+      <div id="candleGlow"></div>
+      <div id="mirrorSheen"></div>
+      <div id="hotspots"></div>
+      <div id="storyCard">
+        <img id="heroine" src="assets/characters.webp" alt="The explorer">
+        <div>
+          <h1 id="storyHead">Escape before dawn</h1>
+          <p id="storyText"></p>
+          <p id="objective"></p>
+        </div>
+      </div>
+      <div id="toast" role="status"></div>
+    </div>
+
+    <aside id="side">
+      <section id="locksPanel">
+        <h2 id="locksHead">Four locks in this room</h2>
+        <ol id="lockList"></ol>
+      </section>
+      <section id="cluePanel">
+        <h2>Hidden clues <span id="clueCount"></span></h2>
+        <ul id="clueList"><li class="dim">Sparkles ✦ hide clues in plain sight. One clue in every room only appears in the silver mirror — vampires cast no reflection, but their secrets do.</li></ul>
+      </section>
+    </aside>
+  </main>
+
+  <footer id="inventoryBar">
+    <span id="invLabel">🎒 Inventory</span>
+    <div id="inventory"></div>
+    <span id="invHint">Click a glowing lock, sparkle, or prop. Keys: M mirror · H hint · Esc close</span>
+  </footer>
+
+  <div id="modalWrap" hidden>
+    <div id="modal" role="dialog" aria-modal="true">
+      <button id="modalClose" aria-label="Close">✕</button>
+      <h2 id="modalTitle"></h2>
+      <p id="modalText"></p>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+</div>
+<script type="module" src="src/engine.js"></script>
+</body>
+</html>
